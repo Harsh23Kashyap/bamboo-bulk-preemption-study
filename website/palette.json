@@ -1,0 +1,16 @@
+{"pairs": [
+ {"name": "light ink on page", "fg": "#1f1d1a", "bg": "#f7f5f0", "kind": "text"},
+ {"name": "light ink on sheet", "fg": "#1f1d1a", "bg": "#ffffff", "kind": "text"},
+ {"name": "light muted on page", "fg": "#5a554e", "bg": "#f7f5f0", "kind": "text"},
+ {"name": "light muted on sheet", "fg": "#5a554e", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent text on sheet", "fg": "#ab2a5e", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent text on page", "fg": "#ab2a5e", "bg": "#f7f5f0", "kind": "text"},
+ {"name": "light rule on sheet", "fg": "#8a847a", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light graphite pair on sheet", "fg": "#1f1d1a", "bg": "#ffffff", "kind": "ui"},
+ {"name": "dark ink on page", "fg": "#ece8e1", "bg": "#17161a", "kind": "text"},
+ {"name": "dark ink on sheet", "fg": "#ece8e1", "bg": "#211f24", "kind": "text"},
+ {"name": "dark muted on page", "fg": "#b0aaa1", "bg": "#17161a", "kind": "text"},
+ {"name": "dark muted on sheet", "fg": "#b0aaa1", "bg": "#211f24", "kind": "text"},
+ {"name": "dark accent text on sheet", "fg": "#f08bb2", "bg": "#211f24", "kind": "text"},
+ {"name": "dark rule on sheet", "fg": "#77716a", "bg": "#211f24", "kind": "ui"}
+]}

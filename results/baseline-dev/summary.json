@@ -1,0 +1,112 @@
+{
+ "seeds": [
+  900001,
+  900100
+ ],
+ "runs": 500,
+ "seconds": 8.4,
+ "means": {
+  "0.01": {
+   "preemptions": 5.01,
+   "interval_hr": 1.693,
+   "life_hr": 9.365,
+   "fatal_failures": 0.05,
+   "nodes": 44.126,
+   "throughput": 149.518,
+   "cost_per_hr": 40.154,
+   "value": 3.675
+  },
+  "0.05": {
+   "preemptions": 26.43,
+   "interval_hr": 0.448,
+   "life_hr": 7.229,
+   "fatal_failures": 0.11,
+   "nodes": 42.639,
+   "throughput": 136.575,
+   "cost_per_hr": 38.801,
+   "value": 3.486
+  },
+  "0.1": {
+   "preemptions": 54.44,
+   "interval_hr": 0.227,
+   "life_hr": 5.239,
+   "fatal_failures": 0.16,
+   "nodes": 40.564,
+   "throughput": 131.541,
+   "cost_per_hr": 36.913,
+   "value": 3.536
+  },
+  "0.25": {
+   "preemptions": 142.65,
+   "interval_hr": 0.1,
+   "life_hr": 2.819,
+   "fatal_failures": 0.39,
+   "nodes": 35.132,
+   "throughput": 115.253,
+   "cost_per_hr": 31.97,
+   "value": 3.568
+  },
+  "0.5": {
+   "preemptions": 342.22,
+   "interval_hr": 0.059,
+   "life_hr": 1.439,
+   "fatal_failures": 2.65,
+   "nodes": 26.587,
+   "throughput": 82.413,
+   "cost_per_hr": 24.194,
+   "value": 3.336
+  }
+ },
+ "sd": {
+  "0.01": {
+   "preemptions": 2.368,
+   "interval_hr": 1.037,
+   "life_hr": 0.41,
+   "fatal_failures": 0.219,
+   "nodes": 2.787,
+   "throughput": 10.465,
+   "cost_per_hr": 2.536,
+   "value": 0.169
+  },
+  "0.05": {
+   "preemptions": 5.03,
+   "interval_hr": 0.08,
+   "life_hr": 0.519,
+   "fatal_failures": 0.345,
+   "nodes": 2.705,
+   "throughput": 6.674,
+   "cost_per_hr": 2.461,
+   "value": 0.123
+  },
+  "0.1": {
+   "preemptions": 6.829,
+   "interval_hr": 0.028,
+   "life_hr": 0.42,
+   "fatal_failures": 0.395,
+   "nodes": 2.997,
+   "throughput": 6.129,
+   "cost_per_hr": 2.728,
+   "value": 0.141
+  },
+  "0.25": {
+   "preemptions": 10.811,
+   "interval_hr": 0.01,
+   "life_hr": 0.173,
+   "fatal_failures": 0.827,
+   "nodes": 2.956,
+   "throughput": 8.332,
+   "cost_per_hr": 2.69,
+   "value": 0.085
+  },
+  "0.5": {
+   "preemptions": 20.809,
+   "interval_hr": 0.006,
+   "life_hr": 0.074,
+   "fatal_failures": 1.844,
+   "nodes": 2.813,
+   "throughput": 8.8,
+   "cost_per_hr": 2.56,
+   "value": 0.133
+  }
+ }
+}

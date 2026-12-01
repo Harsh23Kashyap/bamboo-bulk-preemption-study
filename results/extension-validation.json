@@ -1,0 +1,241 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/rows.jsonl": "d311204b12c2ccc622de2bb8b2cbc6e292234aec6ef3df795a410d3fff61ec91",
+  "results/extension/analysis.json": "ccbdb515b507b37c0c5445bf69e87bf9d855f5f9b3a43708f8c87001909b22e7"
+ },
+ "rows_canonical_sha256": "7e8545d85576c1535d6ba43655534946a95ace6607f41e663515ffd99349d3b2",
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count is 800 (400 seeds x 2 arms)",
+   "ok": true,
+   "detail": "800 rows"
+  },
+  {
+   "name": "every row has exactly the expected fields",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate (bulk_size, seed)",
+   "ok": true,
+   "detail": "800 unique of 800"
+  },
+  {
+   "name": "arm bulk_size 1 has seeds 1 to 400 exactly",
+   "ok": true,
+   "detail": "400 seeds"
+  },
+  {
+   "name": "arm bulk_size 4 has seeds 1 to 400 exactly",
+   "ok": true,
+   "detail": "400 seeds"
+  },
+  {
+   "name": "arms are only 1 and 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rate is 0.25 in every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fatal_at_bulk <= fatal_failures in every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bulk 1 rows have 0 bulk events and 0 fatal_at_bulk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "counts are non-negative integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis.json n_pairs matches recomputation",
+   "ok": true,
+   "detail": "recomputed 400, reported 400"
+  },
+  {
+   "name": "analysis.json mean_diff_fatal matches recomputation",
+   "ok": true,
+   "detail": "recomputed 10.8925, reported 10.8925"
+  },
+  {
+   "name": "analysis.json ci95 matches recomputation",
+   "ok": true,
+   "detail": "recomputed [10.507739470009467, 11.277260529990533], reported [10.507739470009467, 11.277260529990533]"
+  },
+  {
+   "name": "analysis.json ci90 matches recomputation",
+   "ok": true,
+   "detail": "recomputed [10.569575983757945, 11.215424016242055], reported [10.569575983757945, 11.215424016242055]"
+  },
+  {
+   "name": "analysis.json discordant_pairs matches recomputation",
+   "ok": true,
+   "detail": "recomputed 400, reported 400"
+  },
+  {
+   "name": "analysis.json mean_preemptions matches recomputation",
+   "ok": true,
+   "detail": "recomputed {'1': 143.2925, '4': 150.125}, reported {'1': 143.2925, '4': 150.125}"
+  },
+  {
+   "name": "analysis.json rate_matched matches recomputation",
+   "ok": true,
+   "detail": "recomputed True, reported True"
+  },
+  {
+   "name": "analysis.json mechanism_share_fatal_at_bulk matches recomputation",
+   "ok": true,
+   "detail": "recomputed 0.9958378970427163, reported 0.9958378970427163"
+  },
+  {
+   "name": "analysis.json mean_value matches recomputation",
+   "ok": true,
+   "detail": "recomputed {'1': 3.5539650883368425, '4': 3.366719832195443}, reported {'1': 3.5539650883368425, '4': 3.366719832195443}"
+  },
+  {
+   "name": "analysis.json mean_fatal matches recomputation",
+   "ok": true,
+   "detail": "recomputed {'1': 0.52, '4': 11.4125}, reported {'1': 0.52, '4': 11.4125}"
+  },
+  {
+   "name": "analysis.json verdict matches recomputation",
+   "ok": true,
+   "detail": "recomputed 'supported', reported 'supported'"
+  },
+  {
+   "name": "analysis.json has no unexpected keys",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "order-independent row digest equals the pinned digest",
+   "ok": true,
+   "detail": "7e8545d85576c1535d6ba43655534946a95ace6607f41e663515ffd99349d3b2"
+  },
+  {
+   "name": "sealed files match results/freeze.json sha256",
+   "ok": true,
+   "detail": "7 of 7 match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap fatal counts between two bulk-4 seeds",
+   "rejected": true,
+   "failed_checks": [
+    "order-independent row digest equals the pinned digest"
+   ]
+  },
+  {
+   "name": "score change: one bulk-4 fatal count plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json mean_diff_fatal matches recomputation",
+    "analysis.json ci95 matches recomputation",
+    "analysis.json ci90 matches recomputation",
+    "analysis.json mechanism_share_fatal_at_bulk matches recomputation",
+    "analysis.json mean_fatal matches recomputation",
+    "order-independent row digest equals the pinned digest"
+   ]
+  },
+  {
+   "name": "membership change: seed 400 in bulk 1 replaced by seed 401",
+   "rejected": true,
+   "failed_checks": [
+    "arm bulk_size 1 has seeds 1 to 400 exactly",
+    "order-independent row digest equals the pinned digest"
+   ]
+  },
+  {
+   "name": "membership change: drop one row",
+   "rejected": true,
+   "failed_checks": [
+    "row count is 800 (400 seeds x 2 arms)",
+    "arm bulk_size 4 has seeds 1 to 400 exactly",
+    "order-independent row digest equals the pinned digest"
+   ]
+  },
+  {
+   "name": "label flip: one bulk-1 row relabelled bulk 4",
+   "rejected": true,
+   "failed_checks": [
+    "no duplicate (bulk_size, seed)",
+    "arm bulk_size 1 has seeds 1 to 400 exactly",
+    "arm bulk_size 4 has seeds 1 to 400 exactly",
+    "order-independent row digest equals the pinned digest"
+   ]
+  },
+  {
+   "name": "label flip: verdict supported changed to tie",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json verdict matches recomputation"
+   ]
+  },
+  {
+   "name": "score change: reported primary endpoint plus 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json mean_diff_fatal matches recomputation"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 10.8925,
+  "n_pairs": 400,
+  "ci95": [
+   10.507739470009467,
+   11.277260529990533
+  ],
+  "ci90": [
+   10.569575983757945,
+   11.215424016242055
+  ],
+  "discordant_pairs": 400,
+  "mean_preemptions": {
+   "1": 143.2925,
+   "4": 150.125
+  },
+  "rate_matched": true,
+  "mechanism_share_fatal_at_bulk": 0.9958378970427163,
+  "mean_value": {
+   "1": 3.5539650883368425,
+   "4": 3.366719832195443
+  },
+  "mean_fatal": {
+   "1": 0.52,
+   "4": 11.4125
+  },
+  "verdict": "supported",
+  "sd_diff": 3.926127857046264,
+  "secondary": {
+   "throughput": {
+    "1": 115.48134664263948,
+    "4": 109.57310602113624
+   },
+   "cost_per_hr": {
+    "1": 32.074284795007,
+    "4": 31.91548259267656
+   },
+   "nodes": {
+    "1": 35.2464668077,
+    "4": 35.07195889305117
+   },
+   "bulk_events": {
+    "1": 0.0,
+    "4": 34.06
+   }
+  }
+ }
+}

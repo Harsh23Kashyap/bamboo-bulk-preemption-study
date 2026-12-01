@@ -1,0 +1,192 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At an hourly preemption rate of 0.25, over 400 seeds, bulk preemption in groups of 4 raised fatal failures by 10.89 per run on average (95% CI 10.51 to 11.28).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/mean_diff_fatal",
+    "results/extension/analysis.json#/ci95",
+    "results/extension/analysis.json#/n_pairs"
+   ],
+   "display_values": [
+    "0.25",
+    "400",
+    "4",
+    "10.89",
+    "95",
+    "10.51",
+    "11.28"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The pre-registered target was at least 0.3 with the 95% lower bound above 0; the verdict was supported.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension/analysis.json#/verdict"
+   ],
+   "display_values": [
+    "0.3",
+    "95",
+    "0"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Fatal failures per run were 0.52 in the control (independent preemption) and 11.41 with groups of 4.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/mean_fatal"
+   ],
+   "display_values": [
+    "0.52",
+    "11.41",
+    "4"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "148 of 400 control runs and 400 of 400 bulk runs had at least one fatal failure.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/rows.jsonl"
+   ],
+   "display_values": [
+    "148",
+    "400"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Bulk preemption gave more fatal failures than the control on 400 of 400 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/discordant_pairs",
+    "results/extension/rows.jsonl"
+   ],
+   "display_values": [
+    "400"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Mean preemptions per run were 143.29 and 150.13, a 4.8% difference against a 5% limit.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/mean_preemptions",
+    "results/extension/analysis.json#/rate_matched"
+   ],
+   "display_values": [
+    "143.29",
+    "150.13",
+    "4.8",
+    "5"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "99.6% of bulk fatal failures fell at the exact time of a bulk event.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/mechanism_share_fatal_at_bulk"
+   ],
+   "display_values": [
+    "99.6"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Mean value fell from 3.554 to 3.367 and throughput from 115.5 to 109.6.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/mean_value",
+    "results/extension/rows.jsonl"
+   ],
+   "display_values": [
+    "3.554",
+    "3.367",
+    "115.5",
+    "109.6"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator passed 24 of 24 checks and rejected 7 of 7 corrupted inputs.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "24",
+    "7"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun reproduced 800 of 800 rows exactly.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/rows_compared",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "800"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Against Table 3a, our preemptions per run were 48% to 59% of the paper's and value 175% to 210%, at 5 of 5 rates, so absolute counts are not compared with the paper.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline-dev/summary.json"
+   ],
+   "display_values": [
+    "3",
+    "48",
+    "59",
+    "175",
+    "210",
+    "5"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Nodes, cost per hour and the mean interval between preemptions matched Table 3a within 5% at 5 of 5 rates.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline-dev/summary.json"
+   ],
+   "display_values": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Groups were random, not zone-aligned, so the paper's cross-zone stage placement was not tested.",
+   "label": "proposed",
+   "evidence": [
+    "PROTOCOL.md",
+    "GAP.md"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C14",
+   "text": "Not run: the full 1,000-seed baseline at the 5 Table 3a rates, zone-aligned bulk preemption and spot-trace replay.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "1,000",
+    "5",
+    "3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "paper": {
+  "title": "Bamboo: Making Preemptible Instances Resilient for Affordable Training of Large DNNs",
+  "version": "USENIX NSDI 2023, author-hosted PDF",
+  "url": "https://web.cs.ucla.edu/~harryxu/papers/bamboo-nsdi23.pdf",
+  "pdf_sha256": "734d2473d461b770b5449ded797a2fee558a65a7346a4808fd155fd08c7afeba"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "6 Evaluation (setup and value metric, 6.1 Table 2 text)",
+  "6.2 Different Failure Models (Table 3a and 3b, in full)",
+  "6.3 opening paragraph (fatal failures versus checkpointing)",
+  "8 Conclusion",
+  "Appendix A reconfiguration triggering paragraph"
+ ],
+ "pages_total": 17,
+ "pages_read": 4,
+ "pages_read_list": [
+  1,
+  2,
+  10,
+  11
+ ],
+ "pages_skimmed": 13,
+ "figures_total": 20,
+ "figures_inspected": [
+  "Table 3 (page 11, rendered as image)",
+  "Figure 11 (page 11, rendered as image)",
+  "Table 2 (page 10, text extraction)"
+ ],
+ "code": {
+  "repo": "https://github.com/uclasystem/bamboo",
+  "commit": "80809293289419d40a870b4a9ccb8df0082ce3fb",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "project_pactum/simulation/api.py",
+    "lines": 169
+   },
+   {
+    "path": "project_pactum/simulation/__main__.py",
+    "lines": 4
+   },
+   {
+    "path": "project_pactum/simulation/simulator.py (lines 1-334 and 892-960 read; rest skimmed by function list)",
+    "lines": 1110
+   },
+   {
+    "path": "project_pactum/__init__.py",
+    "lines": 30
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "project_pactum/agent, core, rendezvous, run",
+   "reason": "real EC2 training system on DeepSpeed and GPUs; not on the simulation path"
+  },
+  {
+   "path": "external/",
+   "reason": "DeepSpeed fork, GPU training only"
+  },
+  {
+   "path": "Dockerfile, build.sh",
+   "reason": "container and build path not used; no Docker on this laptop"
+  }
+ ],
+ "open_questions": [
+  "Paper says each preemption probability ran 1,000 times; released generate_table() loops seeds 1 to 10,000.",
+  "Paper gives on-demand value 1.1 for BERT; simulator constants give (264/2.51)/(20*3.06) = 1.72. Which constants produced Table 3a is not stated.",
+  "A one-seed feasibility probe at rate 0.01 gave 1 preemption and value 3.94 versus the table means 8.50 and 2.10; one seed says nothing about the mean, but the gap is large enough to check at the baseline stage.",
+  "Simulator start time uses the current UTC date with start_hour 0; whether this changes per-hour creation probabilities across days needs checking."
+ ]
+}

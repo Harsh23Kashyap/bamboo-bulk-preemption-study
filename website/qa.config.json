@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-089-bench"],
+  "steps": [
+    {"name": "choose seed 9", "actions": [{"select": ["#seed", "9"]}], "expect": [{"text": ["#ev-title", "Seed 9, rate 0.25"]}, {"text": ["#ev-sheet", "3 control, 5 groups of 4"]}]},
+    {"name": "next seed", "actions": [{"click": "#next"}], "expect": [{"text": ["#ev-title", "Seed 10,"]}]},
+    {"name": "compare with seed 4", "actions": [{"select": ["#compare", "4"]}], "expect": [{"text": ["#compare-out", "Seed 4: 14"]}]},
+    {"name": "open limits", "actions": [{"click": ".disclosures details:nth-child(2) summary"}], "expect": [{"visible": ".disclosures details:nth-child(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Bulk preemption in the Bamboo simulator: an independent study</title>
+  <meta name="description" content="What happens to Bamboo's fatal failures when spot nodes are reclaimed in groups of 4 at the same per-node rate, measured in the released simulator.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Bamboo, NSDI 2023</p>
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+  </header>
+  <main id="main">
+    <div id="error" class="sheet" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">When spot nodes are reclaimed in groups of 4, how often does Bamboo lose a node and its backup together?</h1>
+          <p class="paper-line"><span class="tag">The paper</span> Bamboo trains large models on cheap preemptible instances by having each node also compute its neighbour's pipeline stage, so one lost node can be covered without a restart. In its offline simulator (Table 3a), most preemptions were absorbed this way and only a few runs hit a fatal failure, where a node and the neighbour holding its copy are lost together.</p>
+          <p class="finding"><span class="tag">Our finding, released simulator, rate 0.25</span> At an hourly preemption rate of 0.25, over 400 seeds, bulk preemption in groups of 4 raised fatal failures by 10.89 per run on average (95% CI 10.51 to 11.28).</p>
+          <p class="control"><span class="tag">Control, same seeds</span> Fatal failures per run were 0.52 in the control (independent preemption) and 11.41 with groups of 4.</p>
+          <p><a class="action" href="#bench">Open the seed bench</a></p>
+        </div>
+        <figure class="sheet saved" aria-labelledby="saved-cap">
+          <figcaption id="saved-cap"><span class="mono" id="saved-title">Saved run</span><span class="muted">Each joined pair is one fatal failure</span></figcaption>
+          <div id="saved-rows"></div>
+          <div class="play-row">
+            <button id="play" type="button">Play the bulk arm</button>
+            <button id="pause" type="button">Pause</button>
+            <span id="playstate" class="muted" aria-live="polite">paused</span>
+          </div>
+          <p class="muted small">Filled pairs fell at a group reclaim. The rows do not record which nodes were lost or in what order, so filled pairs are drawn first.</p>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half paper">
+          <h2>The paper: Bamboo on EC2 spot instances and in its offline simulator</h2>
+          <h3>What it set out to do</h3>
+          <p>Spot instances cost a fraction of on-demand GPU instances, but they are reclaimed often, and checkpoint and restart training loses most of its time to restarts. Bamboo aims to keep pipeline-parallel training going through those reclaims.</p>
+          <h3>Its method in plain terms</h3>
+          <p>Each node holds its own layers and its successor's layers. The forward pass for the successor's layers runs eagerly in pipeline bubbles; the backward pass runs only after a preemption. If one node is lost, its neighbour already has what it needs. If a node and its neighbour are lost at the same time, that cover is gone: Bamboo reconfigures and, on a fatal failure, falls back to a checkpoint. Because most simultaneous reclaims come from one allocation group, the paper places consecutive stages in different zones.</p>
+          <h3>What it reported</h3>
+          <p>Table 3a simulates BERT-large to completion at 5 hourly preemption rates with independent per-node reclaims. Fatal failures stay far below the number of preemptions, and value (throughput divided by cost) stays close to flat as the rate rises.</p>
+        </article>
+        <article class="half ours">
+          <h2 class="marked">Our reproduction: the released simulator against Table 3a, 5 rates</h2>
+          <p>We ran the authors' released simulator unchanged on a development slice of seeds at each of the 5 rates. The ordering across rates held: preemptions and fatal failures rose with the rate, and nodes, throughput and cost fell.</p>
+          <p>Nodes, cost per hour and the mean interval between preemptions matched Table 3a within 5% at 5 of 5 rates.</p>
+          <p>Against Table 3a, our preemptions per run were 48% to 59% of the paper's and value 175% to 210%, at 5 of 5 rates, so absolute counts are not compared with the paper.</p>
+          <p class="muted">We read this as a difference in setup, not an error in the paper: per-hour quantities match while per-run totals are about half, which fits the released step-time constants being faster than the ones behind the table. The paper does not list its constants, so this is unconfirmed.</p>
+
+          <h2 class="marked">Our extension: groups of 4 at a matched per-node rate of 0.25, 400 seeds</h2>
+          <p>The released simulator reclaims each node on its own. We added one change: each hour, nodes are reclaimed in simultaneous groups of 4 that share one draw and one timestamp, at the same per-node rate. The control is the released independent model on the same seeds.</p>
+          <ul class="facts">
+            <li>The pre-registered target was at least 0.3 with the 95% lower bound above 0; the verdict was supported.</li>
+            <li>148 of 400 control runs and 400 of 400 bulk runs had at least one fatal failure.</li>
+            <li>Bulk preemption gave more fatal failures than the control on 400 of 400 seeds.</li>
+            <li>Mean preemptions per run were 143.29 and 150.13, a 4.8% difference against a 5% limit.</li>
+            <li>99.6% of bulk fatal failures fell at the exact time of a bulk event.</li>
+            <li>Mean value fell from 3.554 to 3.367 and throughput from 115.5 to 109.6.</li>
+          </ul>
+          <p class="muted">Checks: a separate validator passed 24 of 24 checks and rejected 7 of 7 corrupted inputs. A clean rerun reproduced 800 of 800 rows exactly.</p>
+        </article>
+      </section>
+
+      <section id="bench" class="sheet bench" aria-labelledby="bench-h">
+        <h2 id="bench-h" class="marked">Seed bench: rate 0.25, groups of 4 against the control, 400 seeds</h2>
+        <p class="muted">Pick a simulated run. Both arms used the same seed. Values are the sealed rows, unrounded in the export.</p>
+        <div class="bench-controls">
+          <label for="seed">Seed</label>
+          <select id="seed"></select>
+          <button id="prev" type="button">Previous seed</button>
+          <button id="next" type="button">Next seed</button>
+        </div>
+        <div class="bench-grid">
+          <div class="evidence" aria-live="polite">
+            <h3 id="ev-title" class="mono">Seed</h3>
+            <div id="ev-rows"></div>
+            <dl id="ev-sheet" class="pair-list"></dl>
+          </div>
+          <div class="compare">
+            <label for="compare">Compare with seed</label>
+            <select id="compare"></select>
+            <div id="compare-out" aria-live="polite"></div>
+            <button id="export" type="button">Download case file</button>
+            <p class="muted small">The case file carries both seeds' rows, the data sha256 and the claim ids. A bundled checker, tools/check_export.py, ties every field back to the sealed rows.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet chart" aria-labelledby="chart-h">
+        <h2 id="chart-h" class="marked">Fatal failures per run at rate 0.25: control against groups of 4, 400 seeds per arm</h2>
+        <div class="scroll-region" role="region" aria-label="Histogram of fatal failures per run" tabindex="0">
+          <svg id="hist" role="img" aria-labelledby="hist-desc" viewBox="0 0 720 300"></svg>
+        </div>
+        <p id="hist-desc" class="muted"></p>
+      </section>
+
+      <section class="disclosures" aria-label="Method, limits, evidence and sources">
+        <details>
+          <summary>What the application does</summary>
+          <p>The seed bench reads the sealed rows of the extension run: one row per seed and arm. It shows them, compares two seeds and exports them with provenance. It runs no simulation in the browser.</p>
+        </details>
+        <details>
+          <summary>Limits of the extension</summary>
+          <p>Groups were random, not zone-aligned, so the paper's cross-zone stage placement was not tested. With that placement most group reclaims would miss neighbour pairs, so the extension result is an upper bound for an unprotected deployment, not an estimate for Bamboo as deployed.</p>
+          <p>Not run: the full baseline of 1,000 seeds at the 5 Table 3a rates, zone-aligned bulk preemption and spot-trace replay.</p>
+          <p>One rate, one group size and one model (BERT). Nothing here was measured on EC2.</p>
+        </details>
+        <details>
+          <summary>Evidence and labels</summary>
+          <p>Extension numbers: actual local execution, confirmed by a separately implemented local validation and a clean rerun. Reproduction numbers: actual local execution on a development slice. Every number on this page is a claim in claims.json with an evidence path in the package.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: J. Thorpe, P. Zhao, J. Eyolfson, Y. Qiao, Z. Jia, M. Zhang, R. Netravali, G. H. Xu, "Bamboo: Making Preemptible Instances Resilient for Affordable Training of Large DNNs", USENIX NSDI 2023, <a href="https://web.cs.ucla.edu/~harryxu/papers/bamboo-nsdi23.pdf">web.cs.ucla.edu/~harryxu/papers/bamboo-nsdi23.pdf</a>.</p>
+          <p>Simulator: <a href="https://github.com/uclasystem/bamboo">github.com/uclasystem/bamboo</a>, MIT license, copyright UCLASystem.</p>
+          <p>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Bamboo: Making Preemptible Instances Resilient for Affordable Training of Large DNNs (NSDI 2023); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
