@@ -24,7 +24,8 @@
     <div id="app">
       <section class="lead" aria-labelledby="q">
         <div class="lead-text">
-          <h1 id="q">When spot nodes are reclaimed in groups of 4, how often does Bamboo lose a node and its backup together?</h1>
+          <h1 id="q">When spot nodes disappear together</h1>
+<details class="study-question"><summary>Read the full question</summary><p>When spot nodes are reclaimed in groups of 4, how often does Bamboo lose a node and its backup together?</p></details>
           <p class="paper-line"><span class="tag">The paper</span> Bamboo trains large models on cheap preemptible instances by having each node also compute its neighbour's pipeline stage, so one lost node can be covered without a restart. In its offline simulator (Table 3a), most preemptions were absorbed this way and only a few runs hit a fatal failure, where a node and the neighbour holding its copy are lost together.</p>
           <p class="finding"><span class="tag">Our finding, released simulator, rate 0.25</span> At an hourly preemption rate of 0.25, over 400 seeds, bulk preemption in groups of 4 raised fatal failures by 10.89 per run on average (95% CI 10.51 to 11.28).</p>
           <p class="control"><span class="tag">Control, same seeds</span> Fatal failures per run were 0.52 in the control (independent preemption) and 11.41 with groups of 4.</p>
