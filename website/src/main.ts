@@ -101,7 +101,14 @@ function render(data: Data): void {
   const play = $<HTMLButtonElement>("#play"), pause = $<HTMLButtonElement>("#pause"), state = $<HTMLElement>("#playstate");
   const pb = new Playback(bulkCount + 1, 220, (i) => seedRows(savedRows, saved, i), (s) => { state.textContent = s; pause.disabled = s !== "playing"; });
   pause.disabled = true;
-  const syncMotion = () => { play.hidden = pause.hidden = reducedMotion.matches; if (reducedMotion.matches) seedRows(savedRows, saved); };
+  const syncMotion = () => {
+    play.hidden = pause.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) {
+      pb.pause();
+      seedRows(savedRows, saved);
+      state.textContent = "done";
+    }
+  };
   syncMotion();
   reducedMotion.addEventListener("change", syncMotion);
   play.addEventListener("click", () => { pb.reset(); pb.play(); });

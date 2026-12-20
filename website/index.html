@@ -7,6 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Bulk preemption in the Bamboo simulator: an independent study</title>
   <meta name="description" content="What happens to Bamboo's fatal failures when spot nodes are reclaimed in groups of 4 at the same per-node rate, measured in the released simulator.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +100,8 @@
 
       <section class="sheet chart" aria-labelledby="chart-h">
         <h2 id="chart-h" class="marked">Fatal failures per run at rate 0.25: control against groups of 4, 400 seeds per arm</h2>
-        <div class="scroll-region" role="region" aria-label="Histogram of fatal failures per run" tabindex="0">
+        <p class="small muted" id="hist-scroll-help">On smaller screens, scroll sideways to see the complete histogram.</p>
+        <div class="scroll-region" role="region" aria-label="Histogram of fatal failures per run" aria-describedby="hist-scroll-help" tabindex="0">
           <svg id="hist" role="img" aria-labelledby="hist-desc" viewBox="0 0 720 300"></svg>
         </div>
         <p id="hist-desc" class="muted"></p>
@@ -134,5 +136,5 @@
     <p>An independent study of Bamboo: Making Preemptible Instances Resilient for Affordable Training of Large DNNs (NSDI 2023); not affiliated with or endorsed by its authors.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
-</body>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/bamboo-bulk-preemption-study">Source and supplied research evidence</a></p></body>
 </html>

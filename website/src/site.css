@@ -67,7 +67,7 @@ button:disabled { opacity: 0.5; }
 .pair-list dd { margin: 0 0 0.5rem; }
 .compare { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
 .compare select { min-width: min(100%, 12rem); }
-#hist { width: 100%; min-width: 32rem; display: block; }
+#hist { width: 100%; min-width: 45rem; max-width: none; display: block; }
 #hist .grid { stroke: var(--hair); }
 #hist .tick { fill: var(--muted); font-size: 0.75rem; }
 #hist .axis { fill: var(--ink); font: 0.8rem var(--head); }

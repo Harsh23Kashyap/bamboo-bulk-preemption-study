@@ -7,8 +7,9 @@
   <meta name="color-scheme" content="light dark">
   <title>Bulk preemption in the Bamboo simulator: an independent study</title>
   <meta name="description" content="What happens to Bamboo's fatal failures when spot nodes are reclaimed in groups of 4 at the same per-node rate, measured in the released simulator.">
-  <script type="module" crossorigin src="/bamboo-bulk-preemption-study/assets/main-CjkBnhpF.js"></script>
-  <link rel="stylesheet" crossorigin href="/bamboo-bulk-preemption-study/assets/main-D_uyuYWt.css">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script type="module" crossorigin src="./assets/main-D4_wCex7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-B87ZG7Au.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -101,7 +102,8 @@
 
       <section class="sheet chart" aria-labelledby="chart-h">
         <h2 id="chart-h" class="marked">Fatal failures per run at rate 0.25: control against groups of 4, 400 seeds per arm</h2>
-        <div class="scroll-region" role="region" aria-label="Histogram of fatal failures per run" tabindex="0">
+        <p class="small muted" id="hist-scroll-help">On smaller screens, scroll sideways to see the complete histogram.</p>
+        <div class="scroll-region" role="region" aria-label="Histogram of fatal failures per run" aria-describedby="hist-scroll-help" tabindex="0">
           <svg id="hist" role="img" aria-labelledby="hist-desc" viewBox="0 0 720 300"></svg>
         </div>
         <p id="hist-desc" class="muted"></p>
